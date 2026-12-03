@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="防骗指南 GitHub 社交预览图">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f2a43"/>
+      <stop offset="55%" stop-color="#1b3a5c"/>
+      <stop offset="100%" stop-color="#0a1f33"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f0c04a"/>
+      <stop offset="100%" stop-color="#d99a1e"/>
+    </linearGradient>
+    <linearGradient id="shieldInner" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1d4568"/>
+      <stop offset="100%" stop-color="#0e2b45"/>
+    </linearGradient>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+
+  <circle cx="290" cy="298" r="205" fill="#e0a526" opacity="0.15" filter="url(#soft)"/>
+  <circle cx="290" cy="298" r="182" fill="none" stroke="#f0c04a" stroke-opacity="0.18" stroke-width="2"/>
+  <circle cx="290" cy="298" r="202" fill="none" stroke="#f0c04a" stroke-opacity="0.07" stroke-width="1"/>
+
+  <g fill="#f0c04a">
+    <path d="M132 160 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3z" opacity="0.8"/>
+    <path d="M452 470 l2.5 7 7 2.5 -7 2.5 -2.5 7 -2.5 -7 -7 -2.5 7 -2.5z" opacity="0.65"/>
+    <circle cx="136" cy="440" r="2.5" opacity="0.5"/>
+    <circle cx="446" cy="150" r="2" opacity="0.5"/>
+  </g>
+
+  <!-- 盾牌（缩放后圆心约 300,300） -->
+  <g transform="translate(31.2 64.8) scale(1.05)">
+    <path d="M256 60 L386 102 V226 C386 306 330 354 256 388 C182 354 126 306 126 226 V102 Z" fill="url(#shieldInner)" stroke="url(#gold)" stroke-width="11" stroke-linejoin="round"/>
+    <path d="M256 74 L374 112 V226 C374 297 325 342 256 374 C187 342 138 297 138 226 V112 Z" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="2"/>
+
+    <circle cx="256" cy="198" r="60" fill="#0c2438" stroke="url(#gold)" stroke-width="9"/>
+    <ellipse cx="256" cy="198" rx="42" ry="26" fill="#f4f8fc"/>
+    <circle cx="256" cy="198" r="15" fill="#e0a526"/>
+    <circle cx="256" cy="198" r="7" fill="#0f2a43"/>
+    <circle cx="261" cy="192" r="3" fill="#ffffff" opacity="0.9"/>
+    <line x1="298" y1="240" x2="330" y2="272" stroke="url(#gold)" stroke-width="11" stroke-linecap="round"/>
+
+    <g stroke="#e0a526" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round" fill="none">
+      <path d="M180 120 Q 220 108 256 116"/>
+      <path d="M186 306 Q 222 318 256 310"/>
+    </g>
+
+    <circle cx="372" cy="104" r="30" fill="url(#gold)" stroke="#122f4d" stroke-width="5"/>
+    <text x="372" y="118" text-anchor="middle" fill="#0f2a43" font-family="Arial,Helvetica,sans-serif" font-size="36" font-weight="700">!</text>
+  </g>
+
+  <g font-family="'Microsoft YaHei','PingFang SC',sans-serif">
+    <text x="560" y="192" fill="#f0c04a" font-family="Arial,Helvetica,sans-serif" font-size="26" letter-spacing="8">ANTI-FRAUD GUIDE</text>
+    <text x="554" y="304" fill="#ffffff" font-size="106" font-weight="700" letter-spacing="14">防骗指南</text>
+    <text x="560" y="376" fill="#f2d9a0" font-size="38" letter-spacing="3">识破套路，守住你的钱袋子</text>
+    <rect x="560" y="410" width="560" height="2" fill="#e0a526" fill-opacity="0.55"/>
+    <text x="560" y="466" fill="#e8c98a" font-size="30" letter-spacing="2">50 章 · 12 万字 · 公安部数据</text>
+    <text x="560" y="518" fill="#b9c9d9" font-size="24" letter-spacing="4" opacity="0.85">防护 · 识破 · 警示</text>
+  </g>
+</svg>

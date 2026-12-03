@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>防骗自查 · 防骗指南</title>
+<meta name="description" content="回答一组是否题，看看你和家人还漏了哪些防骗措施：哪一块最危险、先做哪几件。每题给出证据等级和出处，不渲染恐慌。">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/hustxia/Anti-fraud-Guide@main/assets/logo-128.png">
+<style>
+:root{
+  --bg:#f7f9fb;--surface:#fff;--ink:#1b2836;--ink-2:#4a5a6b;--ink-3:#8797a6;
+  --line:#dde5ec;--accent:#1b5e8c;--accent-2:#c8901a;--accent-soft:#eaf2f8;
+  --green:#18794e;--green-soft:#e6f4ec;--red:#b8272c;--red-soft:#fbeaea;
+  --yellow:#915930;--yellow-soft:#fbf1e4;--radius:12px;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+}
+html[data-theme="dark"]{
+  --bg:#121a24;--surface:#1b2836;--ink:#e6edf3;--ink-2:#adbecc;--ink-3:#7a8b9a;
+  --line:#2c3d4d;--accent:#5ba9d6;--accent-2:#e0b24a;--accent-soft:#1e3446;
+  --green:#3dd68c;--green-soft:#16332a;--red:#f0818a;--red-soft:#3a1f22;
+  --yellow:#e8b45e;--yellow-soft:#3a2e1c;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7;font-size:15px}
+a{color:var(--accent)}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+.topbar{position:sticky;top:0;z-index:50;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:10px 20px}
+.topbar .brand{font-weight:600;display:flex;align-items:center;gap:8px}
+.topbar .brand img{width:26px;height:26px;border-radius:6px}
+.topbar .spacer{flex:1}
+.topbar a,.topbar button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:6px 12px;font-size:13px;cursor:pointer;text-decoration:none;font-family:inherit}
+.topbar a:hover,.topbar button:hover{border-color:var(--accent);color:var(--accent)}
+.hero{text-align:center;padding:44px 20px 28px}
+.hero img{width:72px;height:72px;border-radius:16px;margin-bottom:14px}
+.hero h1{font-size:28px;margin:0 0 10px}
+.hero p{color:var(--ink-2);margin:0 auto;max-width:620px;font-size:14px}
+.bar{display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px;margin-bottom:20px;flex-wrap:wrap}
+.bar .stat{font-size:13px;color:var(--ink-2)}
+.bar .stat b{color:var(--accent);font-size:17px}
+.bar .spacer{flex:1}
+.bar button{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:8px 16px;font-size:13px;cursor:pointer;font-family:inherit}
+.bar button.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.group{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin-bottom:18px}
+.group h2{font-size:17px;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+.group .desc{color:var(--ink-3);font-size:13px;margin:0 0 16px}
+.q{padding:13px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}
+.q .qt{display:flex;gap:10px;align-items:flex-start}
+.q .num{color:var(--ink-3);font-size:13px;min-width:22px;font-variant-numeric:tabular-nums}
+.q .qtext{flex:1}
+.q .meta{font-size:12px;color:var(--ink-3);margin-top:5px}
+.badge{display:inline-block;font-size:11px;padding:1px 7px;border-radius:20px;margin-left:6px;font-weight:600}
+.badge.A{background:var(--green-soft);color:var(--green)}
+.badge.B{background:var(--yellow-soft);color:var(--yellow)}
+.badge.C{background:var(--accent-soft);color:var(--accent)}
+.ans{display:flex;gap:8px;margin-top:9px}
+.ans button{border:1px solid var(--line);background:var(--bg);color:var(--ink-2);border-radius:7px;padding:5px 16px;font-size:13px;cursor:pointer;font-family:inherit}
+.ans button.sel-yes{background:var(--green-soft);border-color:var(--green);color:var(--green)}
+.ans button.sel-no{background:var(--red-soft);border-color:var(--red);color:var(--red)}
+.why{display:none;margin-top:9px;font-size:12.5px;color:var(--ink-2);background:var(--bg);border-radius:7px;padding:9px 12px}
+.why.show{display:block}
+.why b{color:var(--ink)}
+.result{display:none;background:var(--surface);border:2px solid var(--accent);border-radius:var(--radius);padding:24px;margin-bottom:20px}
+.result.show{display:block}
+.result h2{margin:0 0 6px;font-size:20px}
+.result .score{font-size:14px;color:var(--ink-2);margin-bottom:16px}
+.result .pri{background:var(--red-soft);border-radius:10px;padding:14px 16px;margin:10px 0}
+.result .pri h3{margin:0 0 8px;font-size:15px;color:var(--red)}
+.result .pri ol{margin:0;padding-left:20px;font-size:13.5px}
+.result .pri li{margin:5px 0}
+.footer{text-align:center;padding:30px 20px 50px;color:var(--ink-3);font-size:13px;border-top:1px solid var(--line);margin-top:30px}
+.footer .cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+.footer a{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:8px 14px;text-decoration:none;color:var(--ink);background:var(--surface)}
+.footer a.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+@media(max-width:600px){.hero h1{font-size:23px}.group{padding:16px}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><img src="https://cdn.jsdelivr.net/gh/hustxia/Anti-fraud-Guide@main/assets/logo-128.png" alt="">防骗指南</div>
+  <div class="spacer"></div>
+  <a href="index.html">📖 读书</a>
+  <a href="https://github.com/hustxia/Anti-fraud-Guide" target="_blank" rel="noopener">GitHub</a>
+  <button onclick="toggleTheme()" title="切换深浅色">◐</button>
+</div>
+
+<div class="wrap">
+<div class="hero">
+  <img src="https://cdn.jsdelivr.net/gh/hustxia/Anti-fraud-Guide@main/assets/logo-128.png" alt="防骗指南 Logo">
+  <h1>防骗自查</h1>
+  <p>回答下面的问题，看看你和家人还有哪些防骗措施没做到。这是<strong>备选单，不是任务清单</strong>——挑一两条先做就算数。每题标注证据等级与出处，不渲染恐慌。</p>
+</div>
+
+<div class="bar">
+  <div class="stat">已答 <b id="answered">0</b> / <span id="total">20</span></div>
+  <div class="stat">做到了 <b id="yesCount" style="color:var(--green)">0</b></div>
+  <div class="spacer"></div>
+  <button onclick="showResult()">看我的结果</button>
+  <button class="ghost" onclick="resetAll()">重置</button>
+</div>
+
+<div id="groups"></div>
+
+<div class="result" id="result">
+  <h2>你的防骗体检结果</h2>
+  <div class="score" id="scoreText"></div>
+  <div class="pri">
+    <h3>建议优先做的 5 件事</h3>
+    <ol id="priorityList"></ol>
+  </div>
+  <p style="font-size:13px;color:var(--ink-3)">说明：这是基于你已答问题的建议，不是风险评分。骗局手法按月迭代，底层判断（五步骨架）比死记话术更重要。真遇到事，以警方、银行、律师的说法为准。</p>
+</div>
+
+<div class="footer">
+  <p>《防骗指南》10 篇 50 章 · 约 12.7 万字 · 基于公安部 2026 反诈数据</p>
+  <div class="cta">
+    <a class="primary" href="index.html">📖 在线读全书</a>
+    <a href="https://github.com/hustxia/Anti-fraud-Guide" target="_blank" rel="noopener">★ Star 支持</a>
+    <a href="https://github.com/hustxia/Anti-fraud-Guide/issues" target="_blank" rel="noopener">纠错 / 提建议</a>
+  </div>
+  <p>文字采用 CC BY-NC-SA 4.0 · 免费查阅</p>
+</div>
+</div>
+
+<script>
+const QUESTIONS=[
+  {g:"第一组 · 转账前的习惯",desc:"这几条几乎零成本，却能挡掉大部分高发骗局。",items:[
+    {t:"任何视频、语音、微信里有人借钱或要求转账，我都会挂断后用原本存着的号码回拨核实。",lv:"A",src:"公安部 2026 发布会（冒充熟人/AI 合成）；国家反诈中心手册",why:"骗子最怕你暂停和回拨。AI 能仿声音长相，仿不了你手机里原本存着的那个号码。",w:3},
+    {t:"我绝不把短信验证码告诉任何人，包括自称客服、银行、公检法的人。",lv:"A",src:"国家反诈中心反诈口诀；银行卡盗刷案例",why:"验证码是最后一授权，给出去等于自己签了转账单。正规机构永远不会问你要验证码。",w:3},
+    {t:"我手机装了国家反诈中心 App，并会接听 96110 来电。",lv:"A",src:"公安部反诈利器全家桶；国家反诈中心 App",why:"96110 是在你正被诈骗时拦你一把的电话。App 还能自检涉诈软件、鉴定 AI 内容。",w:3},
+    {t:"我拒绝任何人以任何理由让我开启屏幕共享或下载陌生远程控制软件。",lv:"A",src:"公安部 2026 发布会（涉诈 App 远程盗刷）",why:"屏幕共享等于交出手机最高权限，对方能看着你输密码、验证码，后台直接划走钱。",w:3},
+    {t:"我从不参与任何刷单、刷信誉的兼职。",lv:"A",src:"公安部 2026 发布会（刷单返利占案件约 25%）；反不正当竞争法",why:"所有刷单都是诈骗，而且刷单本身违法。前置小额返利是为了买你的信任。",w:3},
+  ]},
+  {g:"第二组 · 钱与账户",desc:"守住账户，就是守住钱袋子。",items:[
+    {t:"我做过一证通查和云闪付一键查卡，清楚自己名下有哪些卡和账号。",lv:"A",src:"工信部一证通查；中国银联云闪付",why:"很多人直到被牵连进案件，才知道名下多了几张卡。一年查一次，早发现早处理。",w:2},
+    {t:"我没有境外业务需求，已关停（或从未开通）境外来电和短信。",lv:"A",src:"公安部 2026 反诈利器（境外来电按需办理）",why:"从源头切断大量跨境诈骗来电。微信/支付宝搜反诈公众服务平台即可操作。",w:2},
+    {t:"投资只走官方渠道，从不相信稳赚不赔、内幕消息、导师带单。",lv:"A",src:"公安部 2026 发布会（虚假投资理财约占损失 40%）",why:"尤其是网恋对象推荐的投资平台，几乎都是杀猪盘。前期让你小额提现，是为了骗你加大投入。",w:3},
+    {t:"任何贷款，我都坚持放款前绝不交保证金、刷流水、解冻费。",lv:"A",src:"公安部反诈提示（未放款先收费 100% 是诈骗）",why:"征信由央行统一管理，谁都无权洗白。放款前收费的一律是诈骗。",w:2},
+    {t:"购物、游戏交易我只走官方平台，不私下转账、不点陌生链接。",lv:"A",src:"公安部反诈提示（虚假购物/游戏交易）",why:"低价门票、游戏皮肤脱离平台交易，付款容易追款难，私下交易风险极高。",w:2},
+  ]},
+  {g:"第三组 · 家人与场景",desc:"骗子会挑软肋下手——老人、学生、财务、生意人各有各的坑。",items:[
+    {t:"我和家人约定了一个专属暗号，用于视频/语音借钱时核实身份。",lv:"C",src:"本书归纳的操作建议（应对 AI 换脸语音克隆，属合理推断）",why:"AI 能仿声音长相，仿不了你们家的私有记忆。一个只有家人知道的问题就够了。",w:2},
+    {t:"我和父母约定：超过一定金额的转账或投资，必须先和我商量。",lv:"C",src:"本书归纳的家庭防骗机制建议",why:"骗子最怕商量两个字。养老诈骗和 AI 冒充子女，都靠让老人保密、来不及核实。",w:2},
+    {t:"我对来路不明的快递电子产品（充电宝、数据线等）直接拒收、不拆封。",lv:"B",src:"警方公开预警（新型窃密设备）",why:"内置窃密芯片的设备一连上信任设备，银行卡信息和验证码就可能被读取。",w:2},
+    {t:"我清楚地知道：公检法不会线上办案、没有安全账户、不会发逮捕证截图。",lv:"A",src:"公安部反诈提示；法律规定",why:"真警察不会微信 QQ 办案、不要求转钱到安全账户。遇到就是假的，挂断，必要时拨 110。",w:3},
+    {t:"我在单位执行转账双人复核、电话回拨制度（或所在机构有此制度）。",lv:"A",src:"公安部通报（冒充领导熟人诈骗）；企业反诈实践",why:"企业财务是 AI 换脸冒充老板的重灾区。制度比眼力可靠——多一个人核对就能拦住。",w:2},
+  ]},
+  {g:"第四组 · 出事与边界",desc:"万一被骗怎么办，以及别从受害者变成帮凶。",items:[
+    {t:"我知道被骗后要立即做三件事：报警止付、联系银行挂失、保存证据。",lv:"A",src:"反电信网络诈骗法相关机制；公安部止付流程",why:"钱转出去后每秒都在被转移。24 小时内报警申请止付，才可能冻结账户、挽回损失。越快越好。",w:3},
+    {t:"我不会相信被骗后主动找上门说能帮我追款的人。",lv:"B",src:"警方反诈预警",why:"这是冲着你剩余的钱来的第二波骗子。追款只走警方正规渠道。",w:2},
+    {t:"我绝不出租、出借、出售自己的银行卡、电话卡、支付账户。",lv:"A",src:"反电信网络诈骗法；联合惩戒办法",why:"卖一张卡赚几百，可能换来刑责 + 金融/电信/信用三重惩戒，影响征信和出境。血亏。",w:3},
+    {t:"我会定期给手机做权限体检，清理不用的 App 和过度授权。",lv:"B",src:"国家反诈中心 App 涉诈自检；手机系统权限管理",why:"看看哪些 App 有屏幕共享、无障碍、短信读取权限——不该有的立刻关，陌生 App 直接删。",w:1},
+    {t:"我在朋友圈分享清晰正脸照、原声视频时会控制可见范围。",lv:"C",src:"本书归纳；AI 合成诈骗依赖公开影音素材（这是推测的实用做法）",why:"不是不让你发朋友圈，是别给骗子送仿冒原料。分级分享能降低被 AI 仿冒的概率。",w:1},
+  ]},
+];
+
+const state={};
+const total=QUESTIONS.reduce((s,g)=>s+g.items.length,0);
+document.getElementById('total').textContent=total;
+
+function render(){
+  const box=document.getElementById('groups');
+  box.innerHTML='';
+  let idx=0;
+  QUESTIONS.forEach((g,gi)=>{
+    const sec=document.createElement('section');
+    sec.className='group';
+    sec.innerHTML='<h2>'+g.g+'</h2><p class="desc">'+g.desc+'</p>';
+    g.items.forEach((it,ii)=>{
+      const id=gi+'-'+ii;
+      const q=document.createElement('div');
+      q.className='q';
+      q.innerHTML='<div class="qt"><span class="num">'+(idx+1)+'.</span><div class="qtext">'+it.t+
+        '<span class="badge '+it.lv+'" title="证据等级 '+it.lv+'">'+it.lv+'</span>'+
+        '<div class="meta">出处：'+it.src+'</div>'+
+        '<div class="ans"><button data-id="'+id+'" data-v="1">✅ 做到了</button><button data-id="'+id+'" data-v="0">❌ 还没有</button></div>'+
+        '<div class="why" id="why-'+id+'"><b>为什么：</b>'+it.why+'</div>'+
+        '</div></div>';
+      sec.appendChild(q);
+      idx++;
+    });
+    box.appendChild(sec);
+  });
+  box.querySelectorAll('.ans button').forEach(b=>{
+    b.onclick=()=>{
+      const id=b.dataset.id, v=b.dataset.v==='1';
+      state[id]=v;
+      const pair=b.parentElement.querySelectorAll('button');
+      pair.forEach(x=>{x.className='';});
+      b.classList.add(v?'sel-yes':'sel-no');
+      document.getElementById('why-'+id).classList.add('show');
+      updateBar();
+    };
+  });
+}
+
+function updateBar(){
+  const answered=Object.keys(state).length;
+  const yes=Object.values(state).filter(Boolean).length;
+  document.getElementById('answered').textContent=answered;
+  document.getElementById('yesCount').textContent=yes;
+}
+
+function showResult(){
+  const answered=Object.keys(state).length;
+  if(answered<5){alert('至少回答 5 题再看结果');return;}
+  const missed=[];
+  let idx=0;
+  QUESTIONS.forEach((g,gi)=>g.items.forEach((it,ii)=>{
+    const id=gi+'-'+ii;
+    if(state[id]===false) missed.push({it,w:it.w});
+    idx++;
+  }));
+  missed.sort((a,b)=>b.w-a.w);
+  const yes=Object.values(state).filter(Boolean).length;
+  const rate=Math.round(yes/answered*100);
+  document.getElementById('scoreText').innerHTML='已答 '+answered+' 题，其中 '+yes+' 题已做到（'+rate+'%）。有 '+missed.length+' 条建议值得补上。';
+  const list=document.getElementById('priorityList');
+  list.innerHTML='';
+  missed.slice(0,5).forEach(m=>{
+    const li=document.createElement('li');
+    li.textContent=m.it.t;
+    list.appendChild(li);
+  });
+  if(missed.length===0){list.innerHTML='<li>太棒了，已答的都做到了。记得帮家人也做一遍自查。</li>';}
+  document.getElementById('result').classList.add('show');
+  document.getElementById('result').scrollIntoView({behavior:'smooth'});
+}
+
+function resetAll(){
+  for(const k in state) delete state[k];
+  render();updateBar();
+  document.getElementById('result').classList.remove('show');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function toggleTheme(){
+  const cur=document.documentElement.getAttribute('data-theme');
+  const next=cur==='dark'?'light':'dark';
+  document.documentElement.setAttribute('data-theme',next);
+  localStorage.setItem('afg-theme',next);
+}
+(function(){
+  const t=localStorage.getItem('afg-theme');
+  if(t==='dark')document.documentElement.setAttribute('data-theme','dark');
+  render();
+})();
+</script>
+</body>
+</html>
